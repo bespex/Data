@@ -11,6 +11,12 @@ def check(data):
             errors.append(f"{pid}: duplicate id")
         seen.add(pid)
         keys = {f["key"] for f in p.get("fields", [])}
+        template = p.get("endpoint", {}).get("template", "")
+        if re.search(r"[/?#@\\]", template.removeprefix("https://")):
+            errors.append(f"{pid}: endpoint template may only name a host, no path")
+        for r in p.get("endpoint", {}).get("regions", []):
+            if not re.fullmatch(r"[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", r["id"]):
+                errors.append(f"{pid}: region id {r['id']!r} must be a host name label (a-z, 0-9, -)")
         regions = bool(p.get("endpoint", {}).get("regions"))
         for ph in re.findall(r"\{(\w+)\}", p.get("endpoint", {}).get("template", "")):
             if ph == "region":
