@@ -57,12 +57,14 @@
         "de": [
           "Bei Backblaze ein Konto anlegen und B2 aktivieren.",
           "Einen privaten Bucket anlegen. Die Region steht in den Bucket-Details, im Endpunkt „s3.<Region>.backblazeb2.com“.",
+          "In den Lifecycle Settings des Buckets „Keep only the last version of the file“ wählen. Sonst bleiben gelöschte Dateien als versteckte Versionen liegen und kosten weiter Speicher.",
           "Einen Anwendungsschlüssel nur für diesen Bucket mit Lese- und Schreibrechten erstellen.",
           "Region, Schlüssel-ID und Schlüssel hier eintragen."
         ],
         "en": [
           "Create a Backblaze account and enable B2.",
           "Create a private bucket. The region is shown in the bucket details, in the endpoint “s3.<region>.backblazeb2.com”.",
+          "In the lifecycle settings of the bucket choose “Keep only the last version of the file”. Otherwise deleted files stay as hidden versions and keep costing storage.",
           "Create an application key limited to this bucket with read and write rights.",
           "Enter region, key ID and key here."
         ]
