@@ -6,6 +6,7 @@ reads, and that can change without a release of the apps.
 | Dataset | What | Used by |
 |---|---|---|
 | [`storage-providers/`](storage-providers/) | Storage providers offered for syncing (S3-compatible services first) | Tasqlet, Tasqlet-Android |
+| [`mail-providers/`](mail-providers/) | Mail services Maillet sets up from an address alone (servers, ports, sign-in method) | Maillet, Maillet-Android |
 | `maillet/` (planned) | Central store of the Maillet rules | Maillet |
 
 ## Layout

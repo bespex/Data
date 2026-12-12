@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maillet mail providers",
+  "description": "Mail services Maillet can set up from an e-mail address alone: server names, ports and how to sign in. Data only, never instructions. No secrets, no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "updated", "providers"],
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["de", "en"],
+      "properties": {
+        "de": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 400 }
+      }
+    },
+    "https": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "host": { "type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$" },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port", "security"],
+      "properties": {
+        "host": { "$ref": "#/$defs/host" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "security": { "enum": ["ssl", "starttls"], "description": "ssl = TLS from the first byte (implicit); starttls = plain start, then upgraded. Never unencrypted." }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "domains", "imap", "smtp", "auth", "tested"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "domains": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/host" },
+          "description": "Domains of the e-mail addresses this entry serves (the part after @), lower case."
+        },
+        "imap": { "$ref": "#/$defs/server" },
+        "smtp": { "$ref": "#/$defs/server" },
+        "auth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "username"],
+          "properties": {
+            "method": { "enum": ["password", "app-password", "oauth2"], "description": "password = the account password; app-password = a separate password made for apps; oauth2 = sign-in through the provider's web page (no password works)." },
+            "username": { "enum": ["address", "local-part"], "description": "What the login name is: the whole address or the part before @." }
+          }
+        },
+        "note": { "$ref": "#/$defs/text", "description": "What the user has to do on the provider's side first (e.g. switch IMAP on)." },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "app_password": { "$ref": "#/$defs/https" }, "docs": { "$ref": "#/$defs/https" } }
+        },
+        "archive_folder": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Name of the archive folder if the server does not mark one." },
+        "tested": { "type": "boolean" },
+        "checked": { "type": "string", "format": "date", "description": "Absent when the entry has not been verified on the provider's own pages." }
+      }
+    }
+  }
+}
