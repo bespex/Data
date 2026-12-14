@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maillet folder roles",
+  "description": "What a mail folder is for (inbox, sent, ...), found by the server's special-use flags (RFC 6154) first and by common names second, with the names apps show for each role. Data only, never instructions. No secrets, no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "updated", "roles", "hidden"],
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "roles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/role" } },
+    "hidden": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flags", "paths"],
+      "description": "Virtual folders that apps do not list as folders (Gmail's starred and important views): by special-use flag, or by full path in lower case.",
+      "properties": {
+        "flags": { "type": "array", "items": { "$ref": "#/$defs/flag" } },
+        "paths": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 80 } }
+      }
+    }
+  },
+  "$defs": {
+    "flag": { "type": "string", "pattern": "^\\\\[A-Za-z]+$" },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["de", "en"],
+      "properties": {
+        "de": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "names", "display"],
+      "properties": {
+        "id": { "enum": ["inbox", "sent", "drafts", "archive", "junk", "trash"] },
+        "flags": { "type": "array", "items": { "$ref": "#/$defs/flag" }, "description": "Special-use flags the server sets on the folder; they win over names." },
+        "names": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "description": "Last part of the folder path in lower case (separator / or .), compared without regard to case."
+        },
+        "display": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}
