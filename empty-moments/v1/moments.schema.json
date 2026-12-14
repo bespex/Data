@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maillet empty moments",
+  "description": "What Maillet shows when the inbox is empty: general sayings, and sayings from around the world for festivals and the core of summer and winter. Data only, never instructions. No secrets, no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "updated", "icons", "always", "periods"],
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "icons": {
+      "type": "object", "minProperties": 1,
+      "description": "Motifs by name, as stroked SVG paths on a 24 x 24 grid; several moments may share one. From Lucide (lucide.dev), ISC License.",
+      "propertyNames": { "pattern": "^[a-z0-9-]+$" },
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "maxItems": 30,
+        "items": { "type": "string", "maxLength": 2000, "pattern": "^[Mm][MmLlHhVvCcSsQqTtAaZz0-9 ,.+-]+$" }
+      }
+    },
+    "always": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/moment" } },
+    "periods": { "type": "array", "items": { "$ref": "#/$defs/period" } }
+  },
+  "$defs": {
+    "text": {
+      "type": "object", "additionalProperties": false, "required": ["de", "en"],
+      "properties": { "de": { "type": "string", "minLength": 1, "maxLength": 100 }, "en": { "type": "string", "minLength": 1, "maxLength": 100 } }
+    },
+    "lines": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string", "minLength": 1, "maxLength": 50 } },
+    "moment": {
+      "type": "object", "additionalProperties": false, "required": ["id", "icon", "text"],
+      "dependentRequired": { "place": ["fact", "source"], "fact": ["place", "source"] },
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "icon": { "type": "string", "description": "Name of one of the icons above." },
+        "text": {
+          "type": "object", "additionalProperties": false, "required": ["de", "en"],
+          "description": "One or two short sentences. The second one speaks from the place itself, not about it.",
+          "properties": { "de": { "$ref": "#/$defs/lines" }, "en": { "$ref": "#/$defs/lines" } }
+        },
+        "place": { "$ref": "#/$defs/text" },
+        "fact": { "$ref": "#/$defs/text", "description": "One plain sentence of knowledge." },
+        "source": { "type": "string", "pattern": "^https://", "description": "Where the fact is documented; not shown." }
+      }
+    },
+    "monthday": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "use", "moments"],
+      "oneOf": [{ "required": ["yearly"] }, { "required": ["easter"] }, { "required": ["dates"] }],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "$ref": "#/$defs/text", "description": "For editing only; not shown." },
+        "yearly": {
+          "type": "object", "additionalProperties": false, "required": ["from", "to"],
+          "description": "The same days every year, both included; may run across the new year.",
+          "properties": { "from": { "$ref": "#/$defs/monthday" }, "to": { "$ref": "#/$defs/monthday" } }
+        },
+        "easter": {
+          "type": "object", "additionalProperties": false, "required": ["from", "to"],
+          "description": "Days relative to (western) Easter Sunday, both included.",
+          "properties": { "from": { "type": "integer", "minimum": -70, "maximum": 70 }, "to": { "type": "integer", "minimum": -70, "maximum": 70 } }
+        },
+        "dates": {
+          "type": "array", "minItems": 1, "description": "Festivals that move: the days of each year, both included.",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["from", "to"],
+            "properties": { "from": { "type": "string", "format": "date" }, "to": { "type": "string", "format": "date" } }
+          }
+        },
+        "use": { "enum": ["only", "mix"], "description": "only: these moments replace the general ones (festivals). mix: they join them (seasons). only wins." },
+        "moments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/moment" } }
+      }
+    }
+  }
+}

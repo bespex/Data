@@ -43,6 +43,7 @@ python3 -m venv .venv && .venv/bin/pip install jsonschema   # einmalig
 |---|---|
 | `storage-providers/v1/providers.json` | Anbieterliste (Tasqlet, Tasqlet-Android); Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
 | `mail-providers/v1/providers.json` | Liste der Mail-Anbieter (Maillet, Maillet-Android): Domains, IMAP/SMTP, Anmeldeart; Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
+| `empty-moments/v1/moments.json` | Sprüche und Motive des leeren Eingangs (Maillet, Maillet-Android), nach Festen und Jahreszeit; Schema `moments.schema.json`, Zusatzregeln `moments.check.py` |
 | `scripts/validate.py` | prüft jede `<name>.json` gegen `<name>.schema.json`, `"schema"` gegen den Ordner `v<N>`, plus optionale `<name>.check.py` |
 | `.github/workflows/validate.yml` | dieselbe Prüfung in der CI |
 
