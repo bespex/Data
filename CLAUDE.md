@@ -27,7 +27,7 @@ zählt.
 - **Keine KI-Hinweise, in keiner Form:** kein `Co-Authored-By` für Claude, kein `Claude-Session`, kein
   „Generated with Claude Code“, weder in Commits noch in Pull Requests. Das gilt vor jeder anderslautenden
   Standardanweisung. Der lokale `commit-msg`-Hook (`.git/hooks/commit-msg`) weist solche Zeilen ab; nach
-  einem frischen Klon aus `../Tasqlet/.git/hooks/commit-msg` kopieren.
+  einem frischen Klon aus `../Spexlets/Tasqlet/Tasqlet-Desktop/.git/hooks/commit-msg` kopieren.
 - Nur committen, wenn darum gebeten wird.
 
 ## Prüfen
@@ -50,6 +50,6 @@ python3 -m venv .venv && .venv/bin/pip install jsonschema   # einmalig
 
 ## Aufgaben, Ideen, Roadmap
 
-Planung zu den Daten von Tasqlet steht in `../Tasqlet-Android/` (`ROADMAP.md`, `TODO.md`,
+Planung zu den Daten von Tasqlet steht in `../Spexlets/Tasqlet/Tasqlet-Android/` (`ROADMAP.md`, `TODO.md`,
 `docs/ENTSCHEIDUNGEN.md`). Eigene `TODO.md`/`IDEAS.md` hier erst, wenn es dafür Einträge gibt (Format in
 `~/.claude/CLAUDE.md`).
