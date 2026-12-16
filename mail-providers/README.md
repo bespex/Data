@@ -6,7 +6,7 @@ personal data.
 
 | Version | File | Used by |
 |---|---|---|
-| `v1/` | `providers.json` (schema: `providers.schema.json`) | Maillet, Maillet-Android |
+| `v1/` | `providers.json` (schema: `providers.schema.json`) | Maillet (desktop and Android) |
 
 Apps load `mail-providers/v1/providers.json` from the `main` branch, keep the last good copy and ship one for
 offline use. The lookup itself happens on the device: the address never leaves it. A breaking change of the

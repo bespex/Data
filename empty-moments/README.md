@@ -6,7 +6,7 @@ Data only: no instructions, no credentials, no personal data.
 
 | Version | File | Used by |
 |---|---|---|
-| `v1/` | `moments.json` (schema: `moments.schema.json`) | Maillet, Maillet-Android |
+| `v1/` | `moments.json` (schema: `moments.schema.json`) | Maillet (desktop and Android) |
 
 Apps load `empty-moments/v1/moments.json` from the `main` branch, keep the last good copy and ship one for offline use.
 The file with the newest `updated` counts; a broken one is ignored as a whole.

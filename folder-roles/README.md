@@ -6,7 +6,7 @@ the same folder reads the same on every service. Data only: no instructions, no 
 
 | Version | File | Used by |
 |---|---|---|
-| `v1/` | `roles.json` (schema: `roles.schema.json`) | Maillet, Maillet-Android |
+| `v1/` | `roles.json` (schema: `roles.schema.json`) | Maillet (desktop and Android) |
 
 Apps load `folder-roles/v1/roles.json` from the `main` branch, keep the last good copy and ship one for offline
 use. A breaking change of the format gets a new folder `v2/`; `v1/` stays as long as released apps read it.

@@ -42,9 +42,9 @@ python3 -m venv .venv && .venv/bin/pip install jsonschema   # einmalig
 | Pfad | Zuständig für |
 |---|---|
 | `storage-providers/v1/providers.json` | Anbieterliste (Tasqlet, Desktop und Android); Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
-| `mail-providers/v1/providers.json` | Liste der Mail-Anbieter (Maillet, Maillet-Android): Domains, IMAP/SMTP, Anmeldeart; Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
-| `empty-moments/v1/moments.json` | Sprüche und Motive des leeren Eingangs (Maillet, Maillet-Android), nach Festen und Jahreszeit; Schema `moments.schema.json`, Zusatzregeln `moments.check.py` |
-| `folder-roles/v1/roles.json` | Ordnerrollen (Maillet, Maillet-Android): Rolle, Kennzeichen, Namensmuster, Anzeigenamen de/en, ausgeblendete Sammelordner; Schema `roles.schema.json`, Zusatzregeln `roles.check.py` |
+| `mail-providers/v1/providers.json` | Liste der Mail-Anbieter (Maillet, Desktop und Android): Domains, IMAP/SMTP, Anmeldeart; Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
+| `empty-moments/v1/moments.json` | Sprüche und Motive des leeren Eingangs (Maillet, Desktop und Android), nach Festen und Jahreszeit; Schema `moments.schema.json`, Zusatzregeln `moments.check.py` |
+| `folder-roles/v1/roles.json` | Ordnerrollen (Maillet, Desktop und Android): Rolle, Kennzeichen, Namensmuster, Anzeigenamen de/en, ausgeblendete Sammelordner; Schema `roles.schema.json`, Zusatzregeln `roles.check.py` |
 | `scripts/validate.py` | prüft jede `<name>.json` gegen `<name>.schema.json`, `"schema"` gegen den Ordner `v<N>`, plus optionale `<name>.check.py` |
 | `.github/workflows/validate.yml` | dieselbe Prüfung in der CI |
 
