@@ -7,6 +7,7 @@ reads, and that can change without a release of the apps.
 |---|---|---|
 | [`storage-providers/`](storage-providers/) | Storage providers offered for syncing (S3-compatible services first) | Tasqlet (desktop and Android) |
 | [`mail-providers/`](mail-providers/) | Mail services Maillet sets up from an address alone (servers, ports, sign-in method) | Maillet (desktop and Android) |
+| [`dav-providers/`](dav-providers/) | Calendar and contacts services Daylet sets up from an address alone (CalDAV/CardDAV start, sign-in, observed server behaviour) | Daylet (desktop and Android) |
 | [`empty-moments/`](empty-moments/) | What Maillet shows when the inbox is empty: sayings with motifs, by festival and season | Maillet (desktop and Android) |
 | [`folder-roles/`](folder-roles/) | What a mail folder is for (inbox, sent, archive, ...), by server flag and common names, with display names per language | Maillet (desktop and Android) |
 | `maillet/` (planned) | Central store of the Maillet rules | Maillet |

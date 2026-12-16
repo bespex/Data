@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daylet calendar and contacts providers",
+  "description": "CalDAV/CardDAV services Daylet can set up from an e-mail address alone: where discovery starts, how to sign in and what the server does with data an app writes. Data only, never instructions. No secrets, no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "updated", "providers"],
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["de", "en"],
+      "properties": {
+        "de": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 400 }
+      }
+    },
+    "https": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "host": { "type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$" },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "$ref": "#/$defs/https", "description": "Where discovery starts: apps try <url>/.well-known/caldav (or carddav) and then PROPFIND on <url> for current-user-principal and the home set." }
+      }
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Observed behaviour of the server towards data an app writes. Absent fields mean: unknown, assume the cautious case.",
+      "properties": {
+        "software": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Server software as it reports itself, e.g. Open-Xchange. Informational." },
+        "keeps_x_properties": { "type": "boolean", "description": "true = X-* properties and RELATED-TO on a VTODO survive a PUT. false = they are dropped; apps keep their own data in DESCRIPTION." },
+        "mixed_components": { "type": "boolean", "description": "true = one collection may hold VEVENT and VTODO. false = events and tasks live in separate collections." },
+        "mkcalendar": { "type": "boolean", "description": "true = an app can create a task list or calendar with MKCALENDAR." },
+        "mkcalendar_keeps_path": { "type": "boolean", "description": "false = the server picks its own path for a new collection; apps read it back by PROPFIND." },
+        "sync_collection": { "type": "boolean", "description": "true = REPORT sync-collection (RFC 6578) works on ordinary collections." },
+        "birthday_calendar": { "type": "boolean", "description": "true = the server offers a read-only calendar made from the contacts' birthdays. Apps that also read BDAY from CardDAV must not show both." },
+        "rate_limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Request limits the server announced, per account.",
+          "properties": {
+            "per_minute": { "type": "integer", "minimum": 1 },
+            "per_hour": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "domains", "caldav", "auth", "tested"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "domains": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/host" },
+          "description": "Domains of the e-mail addresses this entry serves (the part after @), lower case."
+        },
+        "caldav": { "$ref": "#/$defs/service" },
+        "carddav": { "$ref": "#/$defs/service" },
+        "auth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "username"],
+          "properties": {
+            "method": { "enum": ["password", "app-password"], "description": "password = the account password; app-password = a separate password made for calendar and contacts access." },
+            "username": { "enum": ["address", "local-part"], "description": "What the login name is: the whole address or the part before @." }
+          }
+        },
+        "server": { "$ref": "#/$defs/server" },
+        "note": { "$ref": "#/$defs/text", "description": "What the user has to do on the provider's side first (e.g. create an app password)." },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "app_password": { "$ref": "#/$defs/https" }, "docs": { "$ref": "#/$defs/https" } }
+        },
+        "tested": { "type": "boolean" },
+        "checked": { "type": "string", "format": "date", "description": "Absent when the entry has not been verified on the provider's own pages." }
+      }
+    }
+  }
+}
