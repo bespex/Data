@@ -5,7 +5,7 @@ Data only: no instructions, no credentials, no personal data.
 
 | Version | File | Used by |
 |---|---|---|
-| `v1/` | `providers.json` (schema: `providers.schema.json`) | Tasqlet, Tasqlet-Android |
+| `v1/` | `providers.json` (schema: `providers.schema.json`) | Tasqlet (desktop and Android) |
 
 Apps load `storage-providers/v1/providers.json` from the `main` branch and ship a copy for offline use. A
 breaking change of the format gets a new folder `v2/`; `v1/` stays as long as released apps read it.

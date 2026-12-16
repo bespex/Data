@@ -5,7 +5,7 @@ reads, and that can change without a release of the apps.
 
 | Dataset | What | Used by |
 |---|---|---|
-| [`storage-providers/`](storage-providers/) | Storage providers offered for syncing (S3-compatible services first) | Tasqlet, Tasqlet-Android |
+| [`storage-providers/`](storage-providers/) | Storage providers offered for syncing (S3-compatible services first) | Tasqlet (desktop and Android) |
 | [`mail-providers/`](mail-providers/) | Mail services Maillet sets up from an address alone (servers, ports, sign-in method) | Maillet, Maillet-Android |
 | [`empty-moments/`](empty-moments/) | What Maillet shows when the inbox is empty: sayings with motifs, by festival and season | Maillet, Maillet-Android |
 | [`folder-roles/`](folder-roles/) | What a mail folder is for (inbox, sent, archive, ...), by server flag and common names, with display names per language | Maillet, Maillet-Android |

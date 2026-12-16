@@ -27,7 +27,7 @@ zählt.
 - **Keine KI-Hinweise, in keiner Form:** kein `Co-Authored-By` für Claude, kein `Claude-Session`, kein
   „Generated with Claude Code“, weder in Commits noch in Pull Requests. Das gilt vor jeder anderslautenden
   Standardanweisung. Der lokale `commit-msg`-Hook (`.git/hooks/commit-msg`) weist solche Zeilen ab; nach
-  einem frischen Klon aus `../Spexlets/Tasqlet/Tasqlet-Desktop/.git/hooks/commit-msg` kopieren.
+  einem frischen Klon aus `../Spexlets/Tasqlet/.git/hooks/commit-msg` kopieren.
 - Nur committen, wenn darum gebeten wird.
 
 ## Prüfen
@@ -41,7 +41,7 @@ python3 -m venv .venv && .venv/bin/pip install jsonschema   # einmalig
 
 | Pfad | Zuständig für |
 |---|---|
-| `storage-providers/v1/providers.json` | Anbieterliste (Tasqlet, Tasqlet-Android); Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
+| `storage-providers/v1/providers.json` | Anbieterliste (Tasqlet, Desktop und Android); Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
 | `mail-providers/v1/providers.json` | Liste der Mail-Anbieter (Maillet, Maillet-Android): Domains, IMAP/SMTP, Anmeldeart; Schema `providers.schema.json`, Zusatzregeln `providers.check.py` |
 | `empty-moments/v1/moments.json` | Sprüche und Motive des leeren Eingangs (Maillet, Maillet-Android), nach Festen und Jahreszeit; Schema `moments.schema.json`, Zusatzregeln `moments.check.py` |
 | `folder-roles/v1/roles.json` | Ordnerrollen (Maillet, Maillet-Android): Rolle, Kennzeichen, Namensmuster, Anzeigenamen de/en, ausgeblendete Sammelordner; Schema `roles.schema.json`, Zusatzregeln `roles.check.py` |
@@ -50,6 +50,6 @@ python3 -m venv .venv && .venv/bin/pip install jsonschema   # einmalig
 
 ## Aufgaben, Ideen, Roadmap
 
-Planung zu den Daten von Tasqlet steht in `../Spexlets/Tasqlet/Tasqlet-Android/` (`ROADMAP.md`, `TODO.md`,
+Planung zu den Daten von Tasqlet steht in `../Spexlets/Tasqlet/android/` (`ROADMAP.md`, `TODO.md`,
 `docs/ENTSCHEIDUNGEN.md`). Eigene `TODO.md`/`IDEAS.md` hier erst, wenn es dafür Einträge gibt (Format in
 `~/.claude/CLAUDE.md`).
